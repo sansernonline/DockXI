@@ -118,6 +118,21 @@ public partial class MainDockWindow : Window, INotifyPropertyChanged
     // spans the full dock length, so hover-to-reveal stays as easy to hit.
     private const double AutoHidePillLongPx  = 120.0;
 
+    // Plate colour. Shown dock is always the dark translucent plate. The
+    // hidden pill follows the Windows app theme so it stays visible against
+    // the taskbar/desktop: Windows DARK -> light grey pill, Windows LIGHT ->
+    // same black as the plate. The colour crossfades during the pill phase
+    // of AnimateAutoHide. Brush is created in code (not XAML) so it is not
+    // frozen and can be animated.
+    private static readonly System.Windows.Media.Color PlateShownColor
+        = System.Windows.Media.Color.FromArgb(0xE8, 0x20, 0x20, 0x20);
+    private static readonly System.Windows.Media.Color PillColorWindowsDark
+        = System.Windows.Media.Color.FromArgb(0xFF, 0xC8, 0xC8, 0xC8);
+    private SolidColorBrush _plateBrush = null!;
+    private bool _isWindowsDark;
+    private System.Windows.Media.Color HiddenPillColor
+        => _isWindowsDark ? PillColorWindowsDark : PlateShownColor;
+
 
     // Bound by ItemsControl.ItemsPanel/StackPanel.Orientation. Flipped to
     // Vertical when the dock sits on Left/Right edges.
@@ -219,6 +234,11 @@ public partial class MainDockWindow : Window, INotifyPropertyChanged
         DropHandler = new GapDropHandler(this);
 
         InitializeComponent();
+
+        _plateBrush = new SolidColorBrush(PlateShownColor);
+        DockPlate.Background = _plateBrush;
+        _isWindowsDark = IsWindowsAppsDark();
+        SystemEvents.UserPreferenceChanged += OnUserPreferenceChanged;
 
         foreach (var item in _pinnedRepo.Items)
         {
@@ -343,6 +363,7 @@ public partial class MainDockWindow : Window, INotifyPropertyChanged
         _revealZoneHost.PointerEntered -= OnRevealZonePointerEntered;
         MouseEnter -= OnDockMouseEnter;
         MouseLeave -= OnDockMouseLeave;
+        SystemEvents.UserPreferenceChanged -= OnUserPreferenceChanged;
         _hideTimer?.Stop();
         _revealZoneHost.Hide();
         base.OnClosed(e);
@@ -1817,6 +1838,8 @@ public partial class MainDockWindow : Window, INotifyPropertyChanged
             var naPill  = naLong > 0 ? Math.Min(1.0, AutoHidePillLongPx / naLong) : 1.0;
             PlateScale.ScaleX = isShow ? 1.0 : (nahoriz ? naPill : naSnap);
             PlateScale.ScaleY = isShow ? 1.0 : (nahoriz ? naSnap : naPill);
+            _plateBrush.BeginAnimation(SolidColorBrush.ColorProperty, null);
+            _plateBrush.Color = isShow ? PlateShownColor : HiddenPillColor;
             _isAutoHideAnimating = false;
             return;
         }
@@ -1952,6 +1975,64 @@ public partial class MainDockWindow : Window, INotifyPropertyChanged
         // peek strip — no tiny squashed icons riding along on the collapsed
         // plate.
         DockContent.BeginAnimation(OpacityProperty, animTilesOpacity, HandoffBehavior.SnapshotAndReplace);
+
+        // Plate colour crossfades in the PILL phase (strip <-> pill at the
+        // edge), so the dock slides in/out in its normal dark colour and only
+        // the pill takes the theme colour. Starts from the current (possibly
+        // mid-animation) colour, same no-snap handoff as Phased().
+        var colorTo   = isShow ? PlateShownColor : HiddenPillColor;
+        var animColor = new ColorAnimationUsingKeyFrames
+        {
+            Duration     = dur,
+            FillBehavior = FillBehavior.HoldEnd,
+        };
+        animColor.KeyFrames.Add(new LinearColorKeyFrame(_plateBrush.Color, KeyTime.FromPercent(0.0)));
+        if (pillStart > 0.0)
+        {
+            animColor.KeyFrames.Add(new LinearColorKeyFrame(_plateBrush.Color, KeyTime.FromPercent(pillStart)));
+        }
+        animColor.KeyFrames.Add(new EasingColorKeyFrame(colorTo, KeyTime.FromPercent(pillEnd)) { EasingFunction = ease });
+        if (pillEnd < 1.0)
+        {
+            animColor.KeyFrames.Add(new LinearColorKeyFrame(colorTo, KeyTime.FromPercent(1.0)));
+        }
+        System.Windows.Media.Animation.Timeline.SetDesiredFrameRate(animColor, 120);
+        _plateBrush.BeginAnimation(SolidColorBrush.ColorProperty, animColor, HandoffBehavior.SnapshotAndReplace);
+    }
+
+    // Windows "Choose your app mode": AppsUseLightTheme = 0 means Dark.
+    // Missing key / read error -> treat as Light (keeps the black pill).
+    private static bool IsWindowsAppsDark()
+    {
+        try
+        {
+            using var key = Registry.CurrentUser.OpenSubKey(
+                @"Software\Microsoft\Windows\CurrentVersion\Themes\Personalize");
+            return key?.GetValue("AppsUseLightTheme") is int v && v == 0;
+        }
+        catch
+        {
+            return false;
+        }
+    }
+
+    // Theme switched while the app runs: re-read and, if the dock is
+    // currently hidden, recolour the pill right away. Raised on a
+    // SystemEvents thread, so marshal to the UI thread.
+    private void OnUserPreferenceChanged(object? sender, UserPreferenceChangedEventArgs e)
+    {
+        if (e.Category != UserPreferenceCategory.General) { return; }
+        Dispatcher.BeginInvoke(new Action(() =>
+        {
+            var dark = IsWindowsAppsDark();
+            if (dark == _isWindowsDark) { return; }
+            _isWindowsDark = dark;
+            if (_isAutoHidden)
+            {
+                _plateBrush.BeginAnimation(SolidColorBrush.ColorProperty, null);
+                _plateBrush.Color = HiddenPillColor;
+            }
+        }));
     }
 
     // Shown position: mirror of PositionAtScreenEdge's switch, computed
