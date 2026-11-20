@@ -54,6 +54,17 @@
     <PackageReference Include="System.Drawing.Common" />
   </ItemGroup>
 
+  <!-- Before Release publish, wipe this version's publish folder so files
+       left over from older builds (e.g. a stale DockXI.Core.pdb from before
+       DebugType=embedded) never end up in the folder or the zip. Only the
+       current version's folder is cleared; other versions under Publish\
+       are left alone. -->
+  <Target Name="CleanPublishOutput" BeforeTargets="PrepareForPublish"
+          Condition="'$(Configuration)' == 'Release' And '$(PublishDir)' != ''">
+    <RemoveDir Directories="$(PublishDir)" Condition="Exists('$(PublishDir)')" />
+    <Message Text="Cleaned publish folder: $(PublishDir)" Importance="high" />
+  </Target>
+
   <!-- After Release publish, zip the output folder so it's ready to upload
        as a release asset. Sits next to the unzipped folder inside
        bin\x64\Publish\ — matches Steady's release layout. Release\ stays
