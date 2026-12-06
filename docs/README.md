@@ -4,7 +4,7 @@ Read the SRS first, then the dev notes before touching auto-hide, overflow scrol
 
 | File | What it is |
 |---|---|
-| `DOCKXI-SRS-v0.1-DRAFT.docx` | Software Requirements Specification (Thai), with its revision history on page 2 |
+| `DOCKXI-SRS-v1.0-APPROVED.docx` | Software Requirements Specification (Thai), with its revision history on page 2 |
 | `dev-notes.md` | Working knowledge from development sessions |
 | `srs-cover-direction.md` | Why the SRS cover looks the way it does, and how it changed |
 | `figures/srs-cover.png` | Preview of the SRS cover |

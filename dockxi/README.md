@@ -315,6 +315,7 @@ Declared exceptions:
 | Exception | Why |
 |---|---|
 | The git repository is the project root, not `dockxi/` | The SRS, mockup and logo source stay versioned and on GitHub with the code |
+| The code folder is `dockxi/`, not `dockxi-floating-dock/` | It matches the GitHub repository and solution name (DockXI); " - Floating Dock" is only a description in the project folder name |
 | `README.md` also sits at the project root | GitHub shows only a root README as the repository front page; it is the user-facing summary, this file is the developer guide |
 
 ---
