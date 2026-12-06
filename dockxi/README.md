@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/icon.svg" alt="DockXI" width="120" height="120"/>
+  <img src="../assets/icon.svg" alt="DockXI" width="120" height="120"/>
 </p>
 
 # DockXI — Floating Dock for Windows
@@ -22,6 +22,7 @@ A floating, always-on-top dock for Windows built on **WPF + .NET 8**, inspired b
 10. [Testing](#testing)
 11. [Known Gotchas](#known-gotchas)
 12. [Roadmap](#roadmap)
+13. [Folder Layout](#folder-layout)
 
 ---
 
@@ -302,6 +303,19 @@ Use `Moq` for `IPinnedItemRepository`-style interfaces. Tests never spin up a WP
 - [ ] **Add URL…** menu item — pin web shortcuts via the default browser
 - [ ] **Settings dialog** — UI for icon size / auto-start / config path / hide-delay tuning
 - [ ] **Click-launch bounce decoupled from hover** — currently hover and click animations share the same `TranslateTransform`
+
+---
+
+## Folder Layout
+
+The project folder follows the type B layout: code lives here in `dockxi/`, while `docs/`, `mockup/` and `assets/` sit beside it at the project root, with `_to_delete/` for scratch files.
+
+Declared exceptions:
+
+| Exception | Why |
+|---|---|
+| The git repository is the project root, not `dockxi/` | The SRS, mockup and logo source stay versioned and on GitHub with the code |
+| `README.md` also sits at the project root | GitHub shows only a root README as the repository front page; it is the user-facing summary, this file is the developer guide |
 
 ---
 

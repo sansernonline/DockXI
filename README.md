@@ -1,12 +1,12 @@
 <p align="center">
-  <img src="DockXI/assets/icon.svg" alt="DockXI" width="120" height="120"/>
+  <img src="assets/icon.svg" alt="DockXI" width="120" height="120"/>
 </p>
 
 # DockXI — Floating Dock for Windows
 
 A lightweight, macOS-style floating dock for Windows. Built on **WPF + .NET 8**.
 
-![DockXI](mockups/DockXI%20—%20UI%20Mockups%20v1.html)
+UI mockup: [`mockup/dockxi-ui.html`](mockup/dockxi-ui.html)
 
 > Pin your apps, folders, and files in a floating dock that hovers on any screen edge.
 > Drag to reorder, hover to lift, right-click to manage — clean, fast, native.
@@ -40,7 +40,7 @@ dotnet build DockXI.sln -c Release
 dotnet run --project src\DockXI.UI
 ```
 
-Or open `DockXI/DockXI.sln` in VS and press **F5**.
+Or open `dockxi/DockXI.sln` in VS and press **F5**.
 
 ### Build outputs
 
@@ -57,17 +57,18 @@ inside `Properties\PublishProfiles\FolderProfile.pubxml`.
 ## Project Layout
 
 ```
-DockXI/                ← Visual Studio solution
+dockxi/                ← code: Visual Studio solution, README (dev guide), CHANGELOG, LICENSE
    src/
       DockXI.Core/       ← Domain services + interfaces (Abstractions/)
       DockXI.UI/         ← WPF app (App, MainDockWindow, view-model)
    tests/
       DockXI.Tests/      ← xUnit unit + integration tests
-docs/                  ← Requirements spec (.docx)
-mockups/               ← UI design mockup (HTML)
+docs/                  ← SRS (.docx), dev notes, cover figure + its source scripts
+mockup/                ← UI design mockup (HTML)
+assets/                ← logo source (icon.svg)
 ```
 
-See **[`DockXI/README.md`](DockXI/README.md)** for architecture, build, and developer guide.
+See **[`dockxi/README.md`](dockxi/README.md)** for architecture, build, and developer guide.
 
 ## Tech Stack
 
@@ -82,4 +83,4 @@ See **[`DockXI/README.md`](DockXI/README.md)** for architecture, build, and deve
 
 ## License
 
-MIT — see [LICENSE](DockXI/LICENSE).
+MIT — see [LICENSE](dockxi/LICENSE).

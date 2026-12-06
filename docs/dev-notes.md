@@ -3,7 +3,7 @@
 Updated: 2026-09-27. Working knowledge captured from development sessions — read this before touching auto-hide, overflow scrolling, or the tray icon.
 
 Project path: `C:\_DATA\Personal\Work\_KK\DockXI - Floating Dock` (moved out of OneDrive ~Sep 2026).
-Run: `dotnet run --project src\DockXI.UI` · Distributable: `dotnet publish src\DockXI.UI -c Release` → self-contained single-file exe under `bin\x64\Publish\`.
+Run (from `dockxi/`): `dotnet run --project src\DockXI.UI` · Distributable: `dotnet publish src\DockXI.UI -c Release` → self-contained single-file exe under `bin\x64\Publish\`.
 
 ## Auto-hide architecture (MainDockWindow.xaml.cs)
 
@@ -37,4 +37,4 @@ Animation is two SEQUENCED phases (pill↔strip flush at the edge, then slide in
 
 ## Docs to keep in sync when features change
 
-`README.md` (root — features + build-outputs table) · `DockXI/README.md` (dev guide — UI Tunable Constants, Known Gotchas) · `DockXI/CHANGELOG.md` (`[Unreleased]`).
+`README.md` (root — features + build-outputs table) · `dockxi/README.md` (dev guide — UI Tunable Constants, Known Gotchas) · `dockxi/CHANGELOG.md` (`[Unreleased]`).
