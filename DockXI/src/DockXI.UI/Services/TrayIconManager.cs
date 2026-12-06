@@ -1,7 +1,7 @@
 using System;
+using System.Runtime.InteropServices;
 using System.Windows;
 using System.Windows.Controls;
-using System.Windows.Media.Imaging;
 using DockXI.Contracts;
 using H.NotifyIcon;
 
@@ -24,7 +24,7 @@ internal sealed class TrayIconManager : IDisposable
         _autoStart = autoStart;
         _trayIcon = new TaskbarIcon
         {
-            IconSource     = LoadIcon(),
+            Icon           = LoadIcon(),
             ToolTipText    = "DockXI",
             ContextMenu    = BuildMenu(),
             NoLeftClickDelay = true,
@@ -51,21 +51,45 @@ internal sealed class TrayIconManager : IDisposable
 
     // -- internals ---------------------------------------------------------
 
-    private static BitmapImage? LoadIcon()
+    // The tray draws a "small icon" (SM_CXSMICON): 16 px at 100 %, 20 at
+    // 125 %, 24 at 150 %, 32 at 200 %. Pick that exact frame from the .ico
+    // ourselves. IconSource (a WPF BitmapImage) decodes only the FIRST frame
+    // of the .ico — the 16 px one — and Windows then stretches it to 24/32 px,
+    // which is why the tray icon looked blurry next to other apps.
+    private static System.Drawing.Icon? LoadIcon()
     {
         try
         {
-            // Pack URI without assembly prefix → resolves to current assembly,
-            // so it survives future AssemblyName renames.
-            return new BitmapImage(new Uri(
+            var res = Application.GetResourceStream(new Uri(
                 "pack://application:,,,/Assets/icon.ico",
                 UriKind.Absolute));
+            if (res is null)
+            {
+                return null;
+            }
+
+            using var stream = res.Stream;
+            var size = GetSystemMetricsForDpi(SmCxSmIcon, GetDpiForSystem());
+            if (size <= 0)
+            {
+                size = 16;
+            }
+
+            return new System.Drawing.Icon(stream, size, size);
         }
         catch
         {
             return null;     // fall back to default Windows tray icon
         }
     }
+
+    private const int SmCxSmIcon = 49;
+
+    [DllImport("user32.dll")]
+    private static extern uint GetDpiForSystem();
+
+    [DllImport("user32.dll")]
+    private static extern int GetSystemMetricsForDpi(int nIndex, uint dpi);
 
     private ContextMenu BuildMenu()
     {
