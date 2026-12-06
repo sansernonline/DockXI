@@ -82,9 +82,9 @@ def main(out):
     stage += np.random.default_rng(7).normal(0, 1.2, stage.shape)  # grain against banding
     img.paste(Image.fromarray(np.clip(stage, 0, 255).astype(np.uint8)), (0, 0))
 
-    # layer 2: dock row of real folder icons (neighbours smaller and dimmer), shadows fall down-right
-    folder(img, 60, 1381, 270, 0.45, (14, 30), 30, 0.55)
-    folder(img, 2490, 1381, 270, 0.38, (14, 30), 30, 0.55)
+    # layer 2: dock row of real folder icons (edge folders same size as their neighbours, cut by the page edge and dimmer), shadows fall down-right
+    folder(img, -65, 1381, 480, 0.45, (22, 46), 46, 0.6)
+    folder(img, 2615, 1381, 480, 0.38, (22, 46), 46, 0.6)
     folder(img, 530, 1381, 480, 0.92, (22, 46), 46, 0.6)
     folder(img, 2020, 1381, 480, 0.82, (22, 46), 46, 0.6)
     # layer 3: lifted centre folder, longer and softer shadow = higher off the plate
