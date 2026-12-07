@@ -4,8 +4,8 @@ Read the SRS first, then the dev notes before touching auto-hide, overflow scrol
 
 | File | What it is |
 |---|---|
-| `dockxi-srs-v1.0.docx` | Software Requirements Specification (Thai), the approved issue · revision history on page 2 · named `DOCKXI-SRS-v1.0-APPROVED.docx` before 2026-12-07 |
-| `src/srs.md` | Working source of the SRS. Edit this file, never the .docx. Version 2.0 (9-chapter ISO/IEC/IEEE 29148 layout) is waiting for approval here |
+| `dockxi-srs-v2.0.docx` | Software Requirements Specification (Thai), the approved issue (2026-12-07) · revision history on page 2 · issue 1.0 lives in git history as `DOCKXI-SRS-v1.0-APPROVED.docx` |
+| `src/srs.md` | Working source of the SRS. Edit this file, never the .docx. Add `status: รออนุมัติ` to the front matter while a new version waits for approval |
 | `src/render-srs.py` | Renders `src/srs.md` into .docx with the cover and theme of `src/srs-template.docx` · usage at the top of the file |
 | `src/srs-template.docx` | Cover, styles, header and footer the renderer fills in |
 | `dev-notes.md` | Working knowledge from development sessions |
