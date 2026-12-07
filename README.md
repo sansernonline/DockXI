@@ -63,7 +63,7 @@ dockxi/                ← code: Visual Studio solution, README (dev guide), CHA
       DockXI.UI/         ← WPF app (App, MainDockWindow, view-model)
    tests/
       DockXI.Tests/      ← xUnit unit + integration tests
-docs/                  ← SRS (.docx), dev notes, cover figure + its source scripts
+docs/                  ← SRS (.docx) and its Markdown source (src/), dev notes, cover figure + its source scripts
 mockup/                ← UI design mockup (HTML)
 assets/                ← logo source (icon.svg)
 ```

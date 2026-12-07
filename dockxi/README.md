@@ -254,10 +254,12 @@ In `MainDockWindow.xaml`:
 
 | File | Location |
 |------|----------|
-| Dock config (position, auto-hide, pinned items) | `%LOCALAPPDATA%\DockXI\dock-config.json` |
-| App settings (icon size, etc.) | `%LOCALAPPDATA%\DockXI\app-settings.json` |
+| Config (pinned items, dock edge, auto-hide, lock, icon size) | `%LOCALAPPDATA%\DockXI\config.json` |
+| Config backup, written before every save | `%LOCALAPPDATA%\DockXI\config.json.bak` |
+| Unreadable config, set aside on startup | `%LOCALAPPDATA%\DockXI\config.json.corrupt-<yyyyMMddHHmmss>` |
+| Icon cache | `%LOCALAPPDATA%\DockXI\IconCache\` |
 | Defaults | `appsettings.defaults.json` (project root, copied to output) |
-| Logs | `logs/dockxi-<date>.log` (rolling) |
+| Logs | `%LOCALAPPDATA%\DockXI\logs\DockXI-<yyyyMMdd>.log` (one file per UTC day) |
 
 All paths come from `IStorageLocations` (`WpfStorageLocations`). JSON read/write goes through `ConfigStore` which writes to a `.tmp` file and atomically replaces — no half-written configs.
 
