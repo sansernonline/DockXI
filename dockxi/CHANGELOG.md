@@ -83,7 +83,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ---
 
-## [Unreleased]
+## [1.1.0] — 2026-12-29
 
 ### Added
 - **Overflow scrolling** — the dock's long axis is clamped to the monitor work
