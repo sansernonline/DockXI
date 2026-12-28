@@ -2,7 +2,7 @@
 cast shadows, lifted centre folder, auto-hide pill. Output: 2550x3300 px (Letter @ 300 dpi).
 
 Usage: python make-cover.py <out.png> <folder-icon.png>
-  folder-icon.png comes from grab-folder-icon.py (Windows icon, not stored in the repo).
+  folder-icon.png sits beside this file: the folder of the app icon, exported from folder-icon.svg at 7x.
   Word needs it as JPEG: save with quality=90 and replace word/media/cover-bg.jpg in the .docx."""
 import sys
 import numpy as np
@@ -82,7 +82,7 @@ def main(out):
     stage += np.random.default_rng(7).normal(0, 1.2, stage.shape)  # grain against banding
     img.paste(Image.fromarray(np.clip(stage, 0, 255).astype(np.uint8)), (0, 0))
 
-    # layer 2: dock row of real folder icons (edge folders same size as their neighbours, cut by the page edge and dimmer), shadows fall down-right
+    # layer 2: dock row of the app-icon folders (edge folders same size as their neighbours, cut by the page edge and dimmer), shadows fall down-right
     folder(img, -65, 1381, 480, 0.45, (22, 46), 46, 0.6)
     folder(img, 2615, 1381, 480, 0.38, (22, 46), 46, 0.6)
     folder(img, 530, 1381, 480, 0.92, (22, 46), 46, 0.6)

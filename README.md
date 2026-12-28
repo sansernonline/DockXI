@@ -65,7 +65,7 @@ dockxi/                ← code: Visual Studio solution, README (dev guide), CHA
       DockXI.Tests/      ← xUnit unit + integration tests
 docs/                  ← SRS (.docx) and its Markdown source (src/), dev notes, cover figure + its source scripts
 mockup/                ← UI design mockup (HTML)
-assets/                ← logo source (icon.svg)
+assets/                ← logo source (icon.svg, icon-16/20/24.svg for small sizes)
 ```
 
 See **[`dockxi/README.md`](dockxi/README.md)** for architecture, build, and developer guide.
