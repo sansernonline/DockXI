@@ -72,7 +72,8 @@ DockXI.sln
 Directory.Build.props        ← global compiler flags (Nullable, TreatWarningsAsErrors, NuGetAudit=false)
 Directory.Packages.props     ← Central Package Management — version pins live here
 assets/
-└── icon.svg                 ← app icon master (1024×1024, purple→pink gradient + 3 floating tiles on a dock bar, glossy top highlight)
+├── icon.svg                 ← app icon master (1024×1024, blue plate, 3 app tiles with the middle one lifted, pill below), used for 32 px and up
+└── icon-16/20/24.svg        ← hand-fitted small sizes for the tray and title bar, no shadows
 
 src/
 ├── DockXI.Core/                       ← Domain layer, no UI dependency

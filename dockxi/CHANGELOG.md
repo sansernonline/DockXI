@@ -102,6 +102,9 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
   nearest tile instead, skipping separators/URLs/broken paths
 
 ### Changed
+- **New app icon** — three app tiles on a blue plate, the middle one lifted, with
+  the dock pill below; 16, 20 and 24 px frames are drawn separately so the tray
+  icon stays sharp
 - **Tile tooltip** now renders as a dark rounded pill (matching the dock
   plate / context-menu theme) with a soft shadow, instead of bare white text
   that was unreadable over light windows

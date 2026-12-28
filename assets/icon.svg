@@ -1,12 +1,11 @@
 <svg width="1024" height="1024" viewBox="0 0 1024 1024" xmlns="http://www.w3.org/2000/svg" role="img">
   <title>DockXI app icon</title>
-  <desc>A close-up dock row on a dark plate: a large white raised tile in the middle, grey tiles on both sides cut off by the plate edge, above a short pill bar.</desc>
-  <defs><clipPath id="dockxiPlate"><rect x="0" y="0" width="1024" height="1024" rx="230"/></clipPath></defs>
-  <rect x="0" y="0" width="1024" height="1024" rx="230" fill="#1C1C1E"/>
-  <g clip-path="url(#dockxiPlate)">
-    <rect x="-55" y="366" width="278" height="278" rx="72" fill="#FFFFFF" fill-opacity="0.45"/>
-    <rect x="293" y="154" width="435" height="435" rx="113" fill="#FFFFFF"/>
-    <rect x="798" y="366" width="278" height="278" rx="72" fill="#FFFFFF" fill-opacity="0.45"/>
-    <rect x="261" y="789" width="502" height="81" rx="41" fill="#FFFFFF"/>
-  </g>
+  <desc>Three app tiles on a blue plate; the middle one lifts in front of its neighbours, above the pill the dock hides into.</desc>
+<defs><linearGradient id="plate" x1="0" y1="0" x2="0.6" y2="1"><stop offset="0" stop-color="#3B78FF"/><stop offset="1" stop-color="#1A3FAE"/></linearGradient><linearGradient id="or" x1="0" y1="0" x2="0.6" y2="1"><stop offset="0" stop-color="#FFC04A"/><stop offset="1" stop-color="#FF6A1F"/></linearGradient><linearGradient id="cy" x1="0" y1="0" x2="0.6" y2="1"><stop offset="0" stop-color="#8BE6FF"/><stop offset="1" stop-color="#2FA0FF"/></linearGradient><linearGradient id="bl" x1="0" y1="0" x2="0.6" y2="1"><stop offset="0" stop-color="#6FB0FF"/><stop offset="1" stop-color="#1E6BFF"/></linearGradient><linearGradient id="w" x1="0" y1="0" x2="0.6" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#E3ECFF"/></linearGradient><linearGradient id="rim" x1="0" y1="0" x2="0.6" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/></linearGradient><filter id="s1" x="-40%" y="-40%" width="180%" height="200%"><feDropShadow dx="10" dy="40" stdDeviation="30" flood-color="#04123A" flood-opacity="0.5"/></filter><filter id="s2" x="-40%" y="-40%" width="180%" height="200%"><feDropShadow dx="5" dy="14" stdDeviation="14" flood-color="#04123A" flood-opacity="0.35"/></filter><filter id="b" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="34"/></filter><clipPath id="c"><rect x="296" y="148" width="432" height="440" rx="124"/></clipPath></defs>
+<rect x="16" y="16" width="992" height="992" rx="226" fill="url(#plate)" />
+<g filter="url(#s2)"><rect x="108" y="392" width="330" height="312" rx="92" fill="url(#cy)" /><rect x="586" y="392" width="330" height="312" rx="92" fill="url(#or)" /></g>
+<g filter="url(#s1)"><rect x="296" y="148" width="432" height="440" rx="124" fill="url(#w)" /></g>
+<g clip-path="url(#c)" opacity=".5"><g filter="url(#b)"><rect x="230" y="420" width="190" height="300" rx="60" fill="#2FA0FF" /><rect x="604" y="420" width="190" height="300" rx="60" fill="#FF7A28" /></g></g>
+<rect x="300" y="152" width="424" height="432" rx="120" fill="none" stroke="url(#rim)" stroke-width="8"/>
+<g filter="url(#s2)"><rect x="312" y="788" width="400" height="88" rx="44" fill="#FFFFFF" /></g>
 </svg>
