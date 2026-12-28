@@ -1,0 +1,6 @@
+<svg viewBox="0 0 224 188" width="1568" height="1316" xmlns="http://www.w3.org/2000/svg"><title>DockXI folder</title>
+  <defs><linearGradient id="fr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFE9A8"/><stop offset="1" stop-color="#FFC93A"/></linearGradient><linearGradient id="bk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFBE1F"/><stop offset="1" stop-color="#EFA21A"/></linearGradient><linearGradient id="hl" gradientUnits="userSpaceOnUse" x1="0" y1="57" x2="0" y2="88"><stop offset="0" stop-color="#FFF6D8"/><stop offset="1" stop-color="#FFF6D8" stop-opacity="0"/></linearGradient></defs>
+  <path d="M0 40 Q0 0 40 0 H70 C92 0 94 24 118 24 H184 Q224 24 224 64 V148 Q224 188 184 188 H40 Q0 188 0 148Z" fill="url(#bk)"/>
+  <path d="M0 92 Q0 54 38 54 H186 Q224 54 224 92 V144 Q224 182 186 182 H38 Q0 182 0 144Z" fill="url(#fr)"/>
+  <path d="M3 88 Q5 57 38 57 H186 Q219 57 221 88" fill="none" stroke="url(#hl)" stroke-width="4" stroke-linecap="round" opacity=".75"/>
+</svg>
