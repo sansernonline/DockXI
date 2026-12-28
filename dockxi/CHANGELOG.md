@@ -102,7 +102,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
   nearest tile instead, skipping separators/URLs/broken paths
 
 ### Changed
-- **New app icon** — three app tiles on a blue plate, the middle one lifted, with
+- **New app icon** — a folder, a lifted app tile and a file on a blue plate, with
   the dock pill below; 16, 20 and 24 px frames are drawn separately so the tray
   icon stays sharp
 - **Tile tooltip** now renders as a dark rounded pill (matching the dock
